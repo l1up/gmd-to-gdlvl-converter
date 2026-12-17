@@ -36,6 +36,8 @@ jobs:
         uses: geode-sdk/build-geode-mod@main
         with:
           path: targets/2.2091
+          # set explicitly: "sdk: given" picks whichever mod.json in the repo sorts last
+          sdk: 6.1.0
           combine: true
           target: ${{ matrix.config.target }}
 

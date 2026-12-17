@@ -1,0 +1,6 @@
+# GMD-GDLVL Bridge
+
+Lets **2.2091** players use `.gmd` level files from GDShare on **2.2081**, and send levels back.
+
+- **Import**: use the game's normal **Import** button in *My Levels*. `.gmd` files are converted to `.gdlvl` behind the scenes and imported by the game itself.
+- **Export**: on a created level's page, press the blue **.gmd** button to save it as a `.gmd` file for 2.2081 / GDShare players.

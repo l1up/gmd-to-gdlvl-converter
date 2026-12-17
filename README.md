@@ -1,0 +1,47 @@
+# GMD-GDLVL Bridge
+
+A Geode mod for **Geometry Dash 2.2081** and **2.2091** that lets the two level file formats work in both versions:
+
+| Format | Made by | What's inside |
+|---|---|---|
+| `.gmd` | GDShare mod, 2.2081 | The level's plist XML, as plain text |
+| `.gdlvl` | Built-in exporter, 2.2091 | The same plist, gzipped and URL-safe base64 encoded (like GD level strings) |
+
+The level data is identical, so converting only adds or removes that wrapper. Nothing about the level changes.
+
+## What it does
+
+**On 2.2091**
+- **Import `.gmd`**: the game's own *Import* button in My Levels now shows `.gmd` files too. They are converted to a temporary `.gdlvl` and the game imports them as usual. (Setting: *Show .gmd files when importing*. If the replacement picker causes trouble, turn it off; `.gmd` files picked in the game's own picker are still converted.)
+- **Export `.gmd`**: a blue **.gmd** button on a created level's page.
+
+**On 2.2081**
+- **Import `.gdlvl`**: a pink **.gdlvl** button in My Levels. Accepts `.gdlvl`, `.gmd` and old `.lvl` files. GDShare isn't needed.
+- **Export `.gdlvl`**: a blue **.gdlvl** button on a created level's page.
+
+## Building
+
+GD 2.2081 and 2.2091 use different Geode SDKs (v5 and v6), so the same source is built twice. Each GD version has its own folder in `targets/` with its own `mod.json`:
+
+```
+src/                 shared code (Compat.hpp handles the v5/v6 differences)
+targets/2.2081/      mod.json + CMakeLists.txt for Geode v5 / GD 2.2081
+targets/2.2091/      mod.json + CMakeLists.txt for Geode v6 / GD 2.2091
+web/                 the standalone drag-and-drop converter (index.html, script.js, style.css)
+```
+
+**GitHub Actions** (easiest): push the repo. `build-2.2081.yml` and `build-2.2091.yml` each build every platform and upload one combined `.geode` file as a run artifact.
+
+**Locally**: point `GEODE_SDK` at the matching SDK version, then build the target folder:
+
+```sh
+geode build -p targets/2.2091      # or: cmake -B build -S targets/2.2091 && cmake --build build
+```
+
+Before publishing, change `id` and `developer` in **both** `mod.json` files (keep the id the same in both so they're one mod on the index).
+
+## Notes and limits
+
+- Exporting uses the same encoding as GDShare (`GJGameLevel::encodeWithCoder`), so exported files also include online fields like the original level ID. The game ignores them for editor levels.
+- A `.gdlvl` holding several levels (if 2.2091 makes those when you export multiple levels at once) isn't supported on 2.2081 yet. The importer says so instead of failing silently.
+- Level lists (`.gmdl`) and `.gmd2` packages aren't handled.

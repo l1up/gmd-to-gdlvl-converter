@@ -1,0 +1,18 @@
+{
+    "geode": "5.11.2",
+    "gd": {
+        "win": "2.2081",
+        "android": "2.2081",
+        "mac": "2.2081",
+        "ios": "2.2081"
+    },
+    "id": "yourname.gmd-gdlvl-bridge",
+    "name": "GMD-GDLVL Bridge",
+    "version": "v1.0.0",
+    "developer": "YourName",
+    "description": "Import and export levels as .gdlvl, the 2.2091 level file format",
+    "dependencies": {
+        "geode.node-ids": ">=v1.22.0"
+    },
+    "tags": ["utility", "editor"]
+}

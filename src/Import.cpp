@@ -1,5 +1,6 @@
 #include "Compat.hpp"
 #include "Format.hpp"
+#include "Ui.hpp"
 
 using namespace geode::prelude;
 using namespace bridge;
@@ -169,8 +170,7 @@ class $modify(BridgeLevelBrowserLayer, LevelBrowserLayer) {
 
         if (search->m_searchType == SearchType::MyLevels && !search->m_searchIsOverlay) {
             if (auto menu = this->getChildByID("new-level-menu")) {
-                auto label = CCLabelBMFont::create(".gdlvl", "bigFont.fnt");
-                auto sprite = CircleButtonSprite::create(label, CircleBaseColor::Pink, CircleBaseSize::Big);
+                auto sprite = makeIconButton(".gdlvl", CircleBaseColor::Pink, CircleBaseSize::Big);
                 auto button = CCMenuItemSpriteExtra::create(
                     sprite, this, menu_selector(BridgeLevelBrowserLayer::onBridgeImport)
                 );

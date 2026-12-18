@@ -1,5 +1,6 @@
 #include "Compat.hpp"
 #include "Format.hpp"
+#include "Ui.hpp"
 #include <Geode/modify/EditLevelLayer.hpp>
 
 using namespace geode::prelude;
@@ -39,8 +40,9 @@ class $modify(BridgeEditLevelLayer, EditLevelLayer) {
         if (!EditLevelLayer::init(level)) return false;
 
         if (auto menu = this->getChildByID("level-actions-menu")) {
-            auto label = CCLabelBMFont::create(fmt::format(".{}", FOREIGN_EXT).c_str(), "bigFont.fnt");
-            auto sprite = CircleButtonSprite::create(label, CircleBaseColor::Cyan, CircleBaseSize::MediumAlt);
+            auto sprite = makeIconButton(
+                fmt::format(".{}", FOREIGN_EXT).c_str(), CircleBaseColor::Cyan, CircleBaseSize::MediumAlt
+            );
             auto button = CCMenuItemSpriteExtra::create(
                 sprite, this, menu_selector(BridgeEditLevelLayer::onBridgeExport)
             );

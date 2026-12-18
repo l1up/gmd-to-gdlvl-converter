@@ -22,5 +22,13 @@
             "description": "Replaces the game's file picker on the Import button with one that also shows <cy>.gmd</c> files. Turn this off to use the game's own picker; .gmd files picked there are still converted."
         }
     },
-    "tags": ["utility", "editor"]
+    "tags": [
+        "utility",
+        "editor"
+    ],
+    "resources": {
+        "sprites": [
+            "../../src/icon.png"
+        ]
+    }
 }

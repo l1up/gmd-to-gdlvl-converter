@@ -10,11 +10,16 @@
 //                             (exactly how GD stores level strings, so it starts with "H4sI")
 //
 // The level objects inside are identical, so converting just adds or removes the wrapper.
+//
+//   .gmd   (1.9)              a bare <d>...</d> level dictionary with no XML/plist wrapper,
+//                             a double-base64 description and junk after the level string.
+//                             Only ever converted upwards: imported, never exported.
 
 namespace bridge {
     enum class Format {
         Unknown,
         Gmd,    // plain plist
+        Gmd19,  // 1.9 .gmd: bare <d> dictionary
         Gdlvl,  // base64(gzip(plist))
         Lvl,    // gzip(plist), very old GDShare format; supported because it's free
     };
